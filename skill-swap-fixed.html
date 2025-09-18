@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Swap & Team Finder | CampusConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6cf7;
+            --primary-dark: #3a5bd9;
+            --bg-dark: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav {
+            background-color: var(--surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            height: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            color: var(--text);
+            background-color: transparent;
+            border: 1px solid var(--surface-light);
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+            margin-left: 0.5rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .skill-card, .team-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover, .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .dropdown-menu {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: var(--surface);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                align-items: center;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-actions .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-md bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                            CC
+                        </div>
+                        <span class="text-white font-bold text-xl">Campus<span class="gradient-text">Connect</span></span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="skill-swap-fixed.html" class="text-white bg-gray-800 px-3 py-2 rounded-md text-sm font-medium">Skill Swap</a>
+                    <a href="events.html#opportunities" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Opportunities</a>
+                    <a href="roadmap.html" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Roadmap</a>
+                    <a href="about.html" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">About</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-800 text-gray-400 hover:text-white">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 focus:outline-none">
+                            <div class="h-8 w-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
+                                AM
+                            </div>
+                            <span class="hidden md:inline-block text-sm font-medium text-white">Abhiram</span>
+                            <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- User Dropdown -->
+                        <div id="userMenu" class="hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg z-50 border border-gray-700">
+                            <div class="py-1">
+                                <a href="profile.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                                    <i class="fas fa-user mr-2"></i> Your Profile
+                                </a>
+                                <a href="settings.html" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                                    <i class="fas fa-cog mr-2"></i> Settings
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">
+                                    <i class="fas fa-question-circle mr-2"></i> Help
+                                </a>
+                                <div class="border-t border-gray-700"></div>
+                                <a href="login.html" class="block px-4 py-2 text-sm text-red-400 hover:bg-gray-700">
+                                    <i class="fas fa-sign-out-alt mr-2"></i> Sign out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden bg-gray-800 border-t border-gray-700 hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium text-white hover:bg-gray-700 rounded-md">Home</a>
+                <a href="skill-swap-fixed.html" class="block px-3 py-2 text-base font-medium text-white bg-gray-900 rounded-md">Skill Swap</a>
+                <a href="events.html#opportunities" class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white rounded-md">Opportunities</a>
+                <a href="roadmap.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white rounded-md">Roadmap</a>
+                <a href="about.html" class="block px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white rounded-md">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-gray-900 to-gray-800 py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+                <span class="gradient-text">Connect, Collaborate,</span> <br>Grow Together
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+                Join a vibrant community of learners and builders. Share your skills, find teammates, and work on exciting projects that matter.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#skill-swap" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-medium py-3 px-8 rounded-lg transition-all transform hover:scale-105">
+                    Explore Skills
+                </a>
+                <a href="#team-finder" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-8 rounded-lg transition-all transform hover:scale-105">
+                    Find a Team
+                </a>
+            </div>
+            <div class="mt-12 flex flex-wrap justify-center gap-6">
+                <div class="flex items-center">
+                    <div class="flex -space-x-2">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="User">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="User">
+                    </div>
+                    <span class="ml-3 text-gray-400 text-sm">Join <span class="text-white font-medium">500+</span> students already collaborating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="flex justify-center mb-8 border-b border-gray-700">
+        <div class="flex space-x-1 bg-gray-800 p-1 rounded-lg">
+            <button class="tab-btn active px-6 py-2.5 rounded-md font-medium text-sm transition-all duration-200" data-tab="skill-swap">
+                <i class="fas fa-exchange-alt mr-2"></i> Skill Swap
+            </button>
+            <button class="tab-btn px-6 py-2.5 rounded-md font-medium text-sm text-gray-400 hover:text-white transition-all duration-200" data-tab="team-finder">
+                <i class="fas fa-users mr-2"></i> Team Finder
+            </button>
+        </div>
+    </div>
+
+    <!-- Skill Swap Section -->
+    <div id="skill-swap" class="tab-content active">
+        <!-- Skill Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-6 lg:px-8">
+            <!-- Skill Card 1 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                                AM
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="font-semibold text-white">Abhiram M</h3>
+                                <p class="text-sm text-gray-400">@abhiram</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 bg-green-900/30 text-green-400 text-xs rounded-full flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-1.5"></span>
+                            Available
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Offering:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">Node.js</span>
+                            <span class="px-3 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">MongoDB</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Seeking:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">UI/UX Design</span>
+                            <span class="px-3 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Figma</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-700">
+                        <span class="text-xs text-gray-500">Updated 2 days ago</span>
+                        <button class="connect-btn bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-user="Abhiram M">
+                            Connect <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Card 2 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-pink-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg">
+                                PK
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="font-semibold text-white">Priya K</h3>
+                                <p class="text-sm text-gray-400">@priyak</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 bg-green-900/30 text-green-400 text-xs rounded-full flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-1.5"></span>
+                            Online
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Offering:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">UI/UX Design</span>
+                            <span class="px-3 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">Figma</span>
+                            <span class="px-3 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">Illustration</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Seeking:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-rose-900/30 text-rose-300 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-rose-900/30 text-rose-300 text-xs rounded-full">Frontend</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-700">
+                        <span class="text-xs text-gray-500">Updated 1 day ago</span>
+                        <button class="connect-btn bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-user="Priya K">
+                            Connect <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skill Card 3 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-amber-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="h-12 w-12 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-lg">
+                                RS
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="font-semibold text-white">Rahul S</h3>
+                                <p class="text-sm text-gray-400">@rahuls</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 bg-amber-900/30 text-amber-400 text-xs rounded-full flex items-center">
+                            <span class="w-2 h-2 bg-amber-400 rounded-full mr-1.5"></span>
+                            Busy
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Offering:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-amber-900/30 text-amber-300 text-xs rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-amber-900/30 text-amber-300 text-xs rounded-full">Django</span>
+                            <span class="px-3 py-1 bg-amber-900/30 text-amber-300 text-xs rounded-full">PostgreSQL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Seeking:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-orange-900/30 text-orange-300 text-xs rounded-full">DevOps</span>
+                            <span class="px-3 py-1 bg-orange-900/30 text-orange-300 text-xs rounded-full">AWS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-700">
+                        <span class="text-xs text-gray-500">Updated 3 hours ago</span>
+                        <button class="connect-btn bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-user="Rahul S">
+                            Connect <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Cards Section -->
+    <div class="mt-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-white mb-8 text-center">Featured Teams</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Team Card 1 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">AI Innovators</h3>
+                            <span class="text-xs px-2 py-1 bg-blue-900/50 text-blue-300 rounded-full">5/8 Members</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Building the next generation of AI applications. Looking for ML engineers and data scientists.</p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Machine Learning</span>
+                                <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Python</span>
+                                <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">TensorFlow</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex -space-x-2">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/men/65.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-gray-800 flex items-center justify-center text-gray-400 text-xs">+2</div>
+                            </div>
+                            <button class="join-team-btn bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all">
+                                Join Team
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Card 2 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition-all duration-300 hover:-translate-y-1">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">Cloud Ninjas</h3>
+                            <span class="text-xs px-2 py-1 bg-purple-900/50 text-purple-300 rounded-full">4/6 Members</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Mastering cloud infrastructure and DevOps. Looking for cloud architects and SREs.</p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">AWS</span>
+                                <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Terraform</span>
+                                <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Kubernetes</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex -space-x-2">
+                                <img src="https://randomuser.me/api/portraits/women/38.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/women/62.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-gray-800 flex items-center justify-center text-gray-400 text-xs">+1</div>
+                            </div>
+                            <button class="join-team-btn bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all">
+                                Join Team
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Card 3 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-green-500 transition-all duration-300 hover:-translate-y-1">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">Code Wizards</h3>
+                            <span class="text-xs px-2 py-1 bg-green-900/50 text-green-300 rounded-full">6/10 Members</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Competitive programming and algorithm masters. Preparing for coding competitions.</p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Algorithms</span>
+                                <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Data Structures</span>
+                                <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">C++</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex -space-x-2">
+                                <img src="https://randomuser.me/api/portraits/men/41.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/women/33.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <img src="https://randomuser.me/api/portraits/men/58.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                                <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-gray-800 flex items-center justify-center text-gray-400 text-xs">+3</div>
+                            </div>
+                            <button class="join-team-btn bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all">
+                                Join Team
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Finder Section (Hidden by default) -->
+    <div id="team-finder" class="tab-content hidden">
+        <div class="text-center py-12 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-4">Find Your Dream Team</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">Join existing teams or create your own. Collaborate with like-minded students and build something amazing together!</p>
+            
+            <!-- Search and Filter Bar -->
+            <div class="max-w-3xl mx-auto mt-8 flex flex-col sm:flex-row gap-4">
+                <div class="relative flex-grow">
+                    <input type="text" placeholder="Search teams by name or technology..." class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i class="fas fa-search absolute right-3 top-3.5 text-gray-500"></i>
+                </div>
+                <button class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-all transform hover:scale-105 whitespace-nowrap">
+                    Create Team
+                </button>
+            </div>
+        </div>
+
+        <!-- Team Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 px-4 sm:px-6 lg:px-8">
+            <!-- Team Card 1 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Web Dev Wizards</h3>
+                        <span class="text-xs px-2 py-1 bg-green-900/50 text-green-300 rounded-full">4/6 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Building modern web applications using React and Node.js. Looking for backend and UI/UX specialists.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">React</span>
+                            <span class="px-2 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">Node.js</span>
+                            <span class="px-2 py-1 bg-indigo-900/30 text-indigo-300 text-xs rounded-full">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Web Dev Wizards">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 2 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-green-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">AI Innovators</h3>
+                        <span class="text-xs px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded-full">2/5 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Exploring machine learning and AI applications. Need data scientists and Python developers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Python</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">TensorFlow</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Data Science</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/women/29.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/64.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="AI Innovators">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 3 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-pink-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Mobile Masters</h3>
+                        <span class="text-xs px-2 py-1 bg-red-900/50 text-red-300 rounded-full">3/4 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Building cross-platform mobile applications. Looking for a UI/UX designer to join our team.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">React Native</span>
+                            <span class="px-2 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">UI/UX</span>
+                            <span class="px-2 py-1 bg-pink-900/30 text-pink-300 text-xs rounded-full">Figma</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Mobile Masters">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 4 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-blue-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Cloud Architects</h3>
+                        <span class="text-xs px-2 py-1 bg-blue-900/50 text-blue-300 rounded-full">2/5 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Building scalable cloud infrastructure. Looking for DevOps and cloud engineers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">AWS</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Docker</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Kubernetes</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Cloud Architects">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 5 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-yellow-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Data Science Squad</h3>
+                        <span class="text-xs px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded-full">4/6 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Working on predictive analytics and machine learning models. Need data engineers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-300 text-xs rounded-full">Python</span>
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-300 text-xs rounded-full">TensorFlow</span>
+                            <span class="px-2 py-1 bg-yellow-900/30 text-yellow-300 text-xs rounded-full">SQL</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/62.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/74.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/55.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Data Science Squad">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 6 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Blockchain Builders</h3>
+                        <span class="text-xs px-2 py-1 bg-purple-900/50 text-purple-300 rounded-full">3/5 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Developing decentralized applications. Looking for Solidity developers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Solidity</span>
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Ethereum</span>
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Web3</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/42.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/38.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Blockchain Builders">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 7 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-cyan-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Cybersecurity Squad</h3>
+                        <span class="text-xs px-2 py-1 bg-cyan-900/50 text-cyan-300 rounded-full">2/4 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Penetration testing and security research. Looking for ethical hackers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-cyan-900/30 text-cyan-300 text-xs rounded-full">Pen Testing</span>
+                            <span class="px-2 py-1 bg-cyan-900/30 text-cyan-300 text-xs rounded-full">Network Security</span>
+                            <span class="px-2 py-1 bg-cyan-900/30 text-cyan-300 text-xs rounded-full">Python</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/women/51.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/23.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Cybersecurity Squad">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 8 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-rose-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Game Dev Crew</h3>
+                        <span class="text-xs px-2 py-1 bg-rose-900/50 text-rose-300 rounded-full">4/6 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Creating immersive gaming experiences. Need 3D modelers and sound designers.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-rose-900/30 text-rose-300 text-xs rounded-full">Unity</span>
+                            <span class="px-2 py-1 bg-rose-900/30 text-rose-300 text-xs rounded-full">Blender</span>
+                            <span class="px-2 py-1 bg-rose-900/30 text-rose-300 text-xs rounded-full">C#</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/17.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/63.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Game Dev Crew">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 9 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Startup Founders</h3>
+                        <span class="text-xs px-2 py-1 bg-emerald-900/50 text-emerald-300 rounded-full">3/5 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Building the next big thing. Looking for co-founders and early employees.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-emerald-900/30 text-emerald-300 text-xs rounded-full">Business</span>
+                            <span class="px-2 py-1 bg-emerald-900/30 text-emerald-300 text-xs rounded-full">Marketing</span>
+                            <span class="px-2 py-1 bg-emerald-900/30 text-emerald-300 text-xs rounded-full">Product</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/39.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/52.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/71.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Startup Founders">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Card 10 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-blue-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">AI Innovators</h3>
+                        <span class="text-xs px-2 py-1 bg-blue-900/50 text-blue-300 rounded-full">5/8 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Building the next generation of AI applications. Looking for ML engineers and data scientists.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Machine Learning</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">Python</span>
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-300 text-xs rounded-full">TensorFlow</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/23.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-gray-800 flex items-center justify-center text-gray-400 text-xs">+1</div>
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="AI Innovators">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 11 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Cloud Ninjas</h3>
+                        <span class="text-xs px-2 py-1 bg-purple-900/50 text-purple-300 rounded-full">4/6 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Mastering cloud infrastructure and DevOps. Looking for cloud architects and SREs.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">AWS</span>
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Terraform</span>
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-300 text-xs rounded-full">Kubernetes</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/women/38.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/62.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/19.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Cloud Ninjas">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Card 12 -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-green-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">Code Wizards</h3>
+                        <span class="text-xs px-2 py-1 bg-green-900/50 text-green-300 rounded-full">6/10 Members</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Competitive programming and algorithm masters. Preparing for coding competitions.</p>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Algorithms</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">Data Structures</span>
+                            <span class="px-2 py-1 bg-green-900/30 text-green-300 text-xs rounded-full">C++</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                        <div class="flex -space-x-2">
+                            <img src="https://randomuser.me/api/portraits/men/41.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/men/58.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <img src="https://randomuser.me/api/portraits/women/47.jpg" class="w-8 h-8 rounded-full border-2 border-gray-800" alt="Member">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-gray-800 flex items-center justify-center text-gray-400 text-xs">+2</div>
+                        </div>
+                        <button class="join-team-btn bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all" data-team="Code Wizards">
+                            Join Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Team CTA -->
+    <div class="text-center mt-12">
+        <h3 class="text-xl font-semibold text-white mb-4">Don't see a team that fits?</h3>
+        <p class="text-gray-400 mb-6 max-w-2xl mx-auto">Create your own team and invite others to join you on your project.</p>
+        <button class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-all">
+            Create Your Team
+        </button>
+    </div>
+
+    <script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize all components
+        initMobileMenu();
+        initThemeToggle();
+        initNotifications();
+        initUserMenu();
+        initTabsAndButtons();
+
+        // Mobile Menu
+        function initMobileMenu() {
+            if (window.mobileMenuInitialized) return;
+            
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+                
+                window.mobileMenuInitialized = true;
+            }
+        }
+
+        // Theme Toggle
+        function initThemeToggle() {
+            if (window.themeToggleInitialized) return;
+            
+            const themeToggle = document.getElementById('themeToggle');
+            if (!themeToggle) return;
+
+            // Set initial state
+            const updateThemeIcon = () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                themeToggle.innerHTML = isDark ? 
+                    '<i class="fas fa-sun"></i>' : 
+                    '<i class="fas fa-moon"></i>';
+            };
+            
+            // Handle theme toggle
+            themeToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('darkMode', isDark);
+                updateThemeIcon();
+            });
+
+            // Initialize theme
+            if (localStorage.getItem('darkMode') === 'true' || 
+                (!('darkMode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeIcon();
+            
+            window.themeToggleInitialized = true;
+        }
+
+
+        // User Menu
+        function initUserMenu() {
+            if (window.userMenuInitialized) return;
+            
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (userMenuBtn && userMenu) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userMenu.classList.toggle('hidden');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                        userMenu.classList.add('hidden');
+                    }
+                });
+                
+                window.userMenuInitialized = true;
+            }
+        }
+
+        // Tabs and Buttons
+        function initTabsAndButtons() {
+            // Tab switching functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Function to switch tabs
+            function switchTab(tabId) {
+                if (!tabId) return;
+                
+                // Update URL hash without page jump
+                history.replaceState(null, null, '#' + tabId);
+                
+                // Update active state of buttons
+                tabButtons.forEach(btn => {
+                    if (btn.getAttribute('data-tab') === tabId) {
+                        btn.classList.add('active', 'text-white');
+                        btn.classList.remove('text-gray-400');
+                    } else {
+                        btn.classList.remove('active', 'text-white');
+                        btn.classList.add('text-gray-400');
+                    }
+                });
+                
+                // Show/hide tab content
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+            }
+            
+            // Add click event listeners to tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabId = button.getAttribute('data-tab');
+                    if (tabId) switchTab(tabId);
+                });
+            });
+            
+            // Check URL hash on page load
+            if (tabButtons.length > 0) {
+                const hash = window.location.hash.substring(1);
+                if (hash && document.getElementById(hash)) {
+                    switchTab(hash);
+                } else {
+                    // Default to first tab
+                    const defaultTab = tabButtons[0]?.getAttribute('data-tab');
+                    if (defaultTab) switchTab(defaultTab);
+                }
+            }
+
+            // Connect and Join Team button handlers
+            document.addEventListener('click', function(e) {
+                const connectBtn = e.target.closest('.connect-btn');
+                const joinTeamBtn = e.target.closest('.join-team-btn');
+                const button = connectBtn || joinTeamBtn;
+                
+                if (!button) return;
+                
+                e.preventDefault();
+                const card = button.closest('.bg-gray-800, .bg-slate-800');
+                if (!card) return;
+                
+                const isConnectButton = button.classList.contains('connect-btn');
+                const userName = card.querySelector('h3')?.textContent || (isConnectButton ? 'user' : 'team');
+                const actionType = isConnectButton ? 'Connection' : 'Join request';
+                
+                // Show loading state
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> ' + (isConnectButton ? 'Connecting...' : 'Joining...');
+                button.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    const successMessage = document.createElement('div');
+                    successMessage.className = 'mt-4 p-3 bg-green-900/30 border border-green-800 text-green-400 text-sm rounded-lg flex items-center';
+                    successMessage.innerHTML = `
+                        <i class="fas fa-check-circle mr-2"></i>
+                        ${actionType} sent to ${userName}!
+                    `;
+                    
+                    // Insert after the card
+                    card.parentNode.insertBefore(successMessage, card.nextSibling);
+                    
+                    // Remove the card after a delay
+                    setTimeout(() => {
+                        card.style.opacity = '0';
+                        card.style.transition = 'opacity 0.3s ease';
+                        
+                        setTimeout(() => {
+                            card.remove();
+                            successMessage.remove();
+                        }, 300);
+                    }, 2000);
+                    
+                }, 1000);
+            });
+        }
+    });
+    
+    // Initialize all components when the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        initMobileMenu();
+        initThemeToggle();
+        initNotifications();
+        initUserMenu();
+        initTabsAndButtons();
+    });
+    
+    // Initialize tooltips if Tippy.js is available
+    if (typeof tippy === 'function') {
+        tippy('[data-tippy-content]', {
+                theme: 'light',
+                animation: 'scale',
+                duration: 200,
+                arrow: true,
+                arrowType: 'round',
+                delay: [100, 0]
+            });
+        }
+    
+</script>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<!-- Firebase configuration -->
+<script src="firebase.js"></script>
+
+<!-- Shared functionality -->
+<script src="shared.js"></script>
+</body>
+</html>

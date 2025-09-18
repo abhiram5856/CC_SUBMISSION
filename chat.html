@@ -1,0 +1,78 @@
+<!-- chat.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Chats | CampusConnect</title>
+	<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+	<header class="nav">
+		<div class="nav-left">
+			<a href="index.html" class="brand">
+				<div class="brand-logo">CC</div>
+				<div class="brand-text">CampusConnect</div>
+			</a>
+		</div>
+		<div class="nav-center">
+			<a href="index.html" class="nav-link">Home</a>
+			<a href="mentorship.html" class="nav-link">Mentorship Hub</a>
+			<a href="events.html" class="nav-link">Events</a>
+			<a href="skill-swap-fixed.html" class="nav-link">Skill Swap</a>
+			<a href="roadmap.html" class="nav-link">Roadmaps</a>
+			<a href="chat.html" class="nav-link active">Chats</a>
+		</div>
+		<div class="nav-right">
+			<button class="theme-toggle" id="theme-toggle"><span class="theme-icon">🌙</span></button>
+			<div class="profile-dropdown">
+				<div class="nav-avatar" id="nav-avatar">U</div>
+				<div class="profile-menu" id="profile-menu">
+					<button class="profile-menu-item" onclick="viewProfile()"><span>👤</span> View Profile</button>
+					<button class="profile-menu-item" onclick="editProfile()"><span>✏️</span> Edit Profile</button>
+					<button class="profile-menu-item logout" onclick="logout()"><span>🚪</span> Logout</button>
+				</div>
+			</div>
+			<button class="menu-toggle" id="menu-toggle">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+	</header>
+
+	<div class="features" style="margin-top:20px">
+		<div class="nav-tabs" style="margin-bottom:12px">
+			<button class="nav-tab active" id="tab-conversations">Conversations</button>
+			<button class="nav-tab" id="tab-requests">Requests</button>
+		</div>
+
+		<div id="conversations-pane" class="chat-container">
+			<div class="chat-sidebar">
+				<div class="chat-search"><input class="chat-search-input" id="chat-search" placeholder="Search"/></div>
+				<div class="chat-list" id="chat-list"></div>
+			</div>
+			<div class="chat-main">
+				<div class="chat-header"><div class="chat-header-info"><strong id="chat-peer-name">Select a conversation</strong></div></div>
+				<div class="chat-messages" id="chat-messages"></div>
+				<div class="chat-input-container">
+					<input class="chat-input" id="chat-input" placeholder="Type a message..."/>
+					<button class="send-btn" id="chat-send">➤</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="requests-pane" class="hidden">
+			<div id="requests-empty" class="empty">No pending requests.</div>
+			<div id="requests-list" class="features-grid"></div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+	<script src="firebase.js"></script>
+	<script src="shared.js"></script>
+	<script src="chat.js"></script>
+</body>
+</html>
+
+

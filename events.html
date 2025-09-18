@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base" content="http://localhost:3000">
+    <title>Events & Opportunities | CampusConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="events.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="nav">
+		<div class="nav-left">
+			<a href="index.html" class="brand">
+				<div class="brand-logo">CC</div>
+				<div class="brand-text">CampusConnect</div>
+			</a>
+		</div>
+		<div class="nav-center">
+			<a href="index.html" class="nav-link">Home</a>
+			<a href="mentorship.html" class="nav-link">Mentorship Hub</a>
+			<a href="events.html" class="nav-link active">Events & Opportunities</a>
+			<a href="skill-swap-fixed.html" class="nav-link">Skill Swap & Team Finder</a>
+			<a href="roadmap.html" class="nav-link">Learning Roadmaps</a>
+			<a href="index.html#about-us" class="nav-link">About Us</a>
+		</div>
+		<div class="nav-right">
+			<button class="theme-toggle" id="theme-toggle">
+				<span class="theme-icon">🌙</span>
+			</button>
+			<div class="profile-dropdown">
+				<div class="nav-avatar" id="nav-avatar" style="display: none;">
+					<span id="avatar-initials">U</span>
+				</div>
+				<div class="profile-menu" id="profile-menu">
+					<button class="profile-menu-item" onclick="viewProfile()">
+						<span>👤</span> View Profile
+					</button>
+					<button class="profile-menu-item" onclick="editProfile()">
+						<span>✏️</span> Edit Profile
+					</button>
+					<button class="profile-menu-item logout" onclick="logout()">
+						<span>🚪</span> Logout
+					</button>
+				</div>
+			</div>
+			<button class="menu-toggle" id="menu-toggle">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+	</header>
+
+	<!-- Mobile Menu -->
+	<div class="mobile-menu" id="mobile-menu">
+		<nav class="mobile-nav">
+			<a href="index.html">Home</a>
+			<a href="mentorship.html">Mentorship Hub</a>
+			<a href="events.html">Events & Opportunities</a>
+			<a href="skill-swap-fixed.html">Skill Swap & Team Finder</a>
+			<a href="profile.html">Profile</a>
+			<a href="index.html#about-us">About Us</a>
+			<!-- Auth buttons for non-authenticated users -->
+			<div class="mobile-auth" id="mobile-auth">
+				<a class="btn ghost" href="auth.html#signin">Sign In</a>
+				<a class="btn solid" href="auth.html#signup">Sign Up</a>
+			</div>
+			<!-- Logout option for authenticated users -->
+			<div class="mobile-logout" id="mobile-logout" style="display: none;">
+				<button class="btn ghost logout-btn-mobile" id="logout-btn-mobile">
+					<span class="logout-icon">🚪</span>
+					Logout
+				</button>
+			</div>
+		</nav>
+	</div>
+
+    <!-- Events Header -->
+    <section class="events-header">
+        <div class="container">
+            <h1>Events & Opportunities</h1>
+            <p>Discover upcoming events and browse internships/freelance opportunities.</p>
+            <div class="header-actions">
+                <button id="eventsBtn" class="btn solid">All Events</button>
+                <button id="oppsBtn" class="btn ghost">Opportunities</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="app" class="container">
+        <section id="feedSection">
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search events...">
+                </div>
+                <div class="filter-controls">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Hackathon">Hackathon</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Webinar">Webinar</option>
+                        <option value="Competition">Competition</option>
+                    </select>
+                    <select id="dateFilter">
+                        <option value="">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="upcoming">Upcoming</option>
+                    </select>
+                    <button id="clearFilters" class="btn ghost">Clear Filters</button>
+                </div>
+            </div>
+            <div id="eventsLoading" class="loading">Loading events…</div>
+            <div id="eventsList" class="features-grid">
+                <!-- Dummy Events -->
+                <div class="feature-card event-card" data-category="Hackathon" data-date="2025-10-15">
+                    <div class="event-date">
+                        <span class="event-day">15</span>
+                        <span class="event-month">OCT</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Annual Hackathon 2025</h3>
+                        <div class="event-meta">
+                            <span class="event-location">📍 Main Campus Auditorium</span>
+                            <span class="event-time">⏰ 9:00 AM - 6:00 PM</span>
+                        </div>
+                        <p class="event-description">Join us for 24 hours of coding, innovation, and prizes! Open to all students interested in technology and problem-solving.</p>
+                        <div class="event-tags">
+                            <span class="event-tag">#Hackathon</span>
+                            <span class="event-tag">#Coding</span>
+                            <span class="event-tag">#PrizeMoney</span>
+                        </div>
+                        <button class="btn solid event-register">Register Now</button>
+                    </div>
+                </div>
+
+                <div class="feature-card event-card" data-category="Workshop" data-date="2025-09-25">
+                    <div class="event-date">
+                        <span class="event-day">25</span>
+                        <span class="event-month">SEP</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Web Development Workshop</h3>
+                        <div class="event-meta">
+                            <span class="event-location">📍 Computer Lab 3</span>
+                            <span class="event-time">⏰ 2:00 PM - 5:00 PM</span>
+                        </div>
+                        <p class="event-description">Learn modern web development with React and Node.js. Perfect for beginners and intermediate developers.</p>
+                        <div class="event-tags">
+                            <span class="event-tag">#Workshop</span>
+                            <span class="event-tag">#WebDev</span>
+                            <span class="event-tag">#React</span>
+                        </div>
+                        <button class="btn solid event-register">Register Now</button>
+                    </div>
+                </div>
+
+                <div class="feature-card event-card" data-category="Seminar" data-date="2025-10-05">
+                    <div class="event-date">
+                        <span class="event-day">05</span>
+                        <span class="event-month">OCT</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>AI in Modern Business</h3>
+                        <div class="event-meta">
+                            <span class="event-location">📍 Business School Auditorium</span>
+                            <span class="event-time">⏰ 11:00 AM - 1:00 PM</span>
+                        </div>
+                        <p class="event-description">Industry leaders discuss how AI is transforming business operations and creating new opportunities.</p>
+                        <div class="event-tags">
+                            <span class="event-tag">#Seminar</span>
+                            <span class="event-tag">#AI</span>
+                            <span class="event-tag">#Business</span>
+                        </div>
+                        <button class="btn solid event-register">Register Now</button>
+                    </div>
+                </div>
+
+                <div class="feature-card event-card" data-category="Conference" data-date="2025-11-10">
+                    <div class="event-date">
+                        <span class="event-day">10</span>
+                        <span class="event-month">NOV</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Tech Leadership Summit</h3>
+                        <div class="event-meta">
+                            <span class="event-location">📍 Convention Center</span>
+                            <span class="event-time">⏰ 9:00 AM - 5:00 PM</span>
+                        </div>
+                        <p class="event-description">A full-day conference featuring tech leaders sharing insights on leadership in the digital age.</p>
+                        <div class="event-tags">
+                            <span class="event-tag">#Conference</span>
+                            <span class="event-tag">#Leadership</span>
+                            <span class="event-tag">#Networking</span>
+                        </div>
+                        <button class="btn solid event-register">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="detailsSection" class="hidden">
+            <button id="backToFeed" class="btn ghost">← Back</button>
+            <div id="eventDetails" class="event-details"></div>
+        </section>
+
+
+
+        <section id="oppsSection" class="hidden">
+            <h2>Opportunities</h2>
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="oppsSearch" placeholder="Search internships or freelance...">
+                </div>
+                <div class="filter-controls">
+                    <select id="oppsTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Job">Full-time Job</option>
+                        <option value="Research">Research</option>
+                    </select>
+                    <select id="oppsFieldFilter">
+                        <option value="">All Fields</option>
+                        <option value="Tech">Technology</option>
+                        <option value="Business">Business</option>
+                        <option value="Design">Design</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="oppsList" class="features-grid">
+                <!-- Internship Opportunity -->
+                <div class="feature-card opportunity-card" data-type="Internship" data-field="Tech">
+                    <div class="opportunity-header">
+                        <h3>Software Development Intern</h3>
+                        <span class="opportunity-type">Internship</span>
+                    </div>
+                    <div class="opportunity-company">
+                        <span class="company-logo">💻</span>
+                        <div class="company-details">
+                            <div class="company-name">TechCorp Solutions</div>
+                            <div class="company-location">Bangalore, India (Remote)</div>
+                        </div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p>Join our team as a Software Development Intern and work on cutting-edge projects using React, Node.js, and MongoDB.</p>
+                        <div class="opportunity-tags">
+                            <span class="tag">#React</span>
+                            <span class="tag">#Node.js</span>
+                            <span class="tag">#MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="opportunity-footer">
+                        <span class="stipend">Stipend: ₹25,000/month</span>
+                        <button class="btn solid apply-btn">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Freelance Opportunity -->
+                <div class="feature-card opportunity-card" data-type="Freelance" data-field="Design">
+                    <div class="opportunity-header">
+                        <h3>UI/UX Designer</h3>
+                        <span class="opportunity-type">Freelance</span>
+                    </div>
+                    <div class="opportunity-company">
+                        <span class="company-logo">🎨</span>
+                        <div class="company-details">
+                            <div class="company-name">DesignHub</div>
+                            <div class="company-location">Remote</div>
+                        </div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p>Looking for a creative UI/UX designer to redesign our mobile app interface. Must have experience with Figma and Adobe XD.</p>
+                        <div class="opportunity-tags">
+                            <span class="tag">#UI/UX</span>
+                            <span class="tag">#Figma</span>
+                            <span class="tag">#Mobile</span>
+                        </div>
+                    </div>
+                    <div class="opportunity-footer">
+                        <span class="stipend">Budget: $500-$1000</span>
+                        <button class="btn solid apply-btn">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Research Opportunity -->
+                <div class="feature-card opportunity-card" data-type="Research" data-field="Tech">
+                    <div class="opportunity-header">
+                        <h3>AI Research Assistant</h3>
+                        <span class="opportunity-type">Research</span>
+                    </div>
+                    <div class="opportunity-company">
+                        <span class="company-logo">🔬</span>
+                        <div class="company-details">
+                            <div class="company-name">AI Research Lab</div>
+                            <div class="company-location">Campus Research Center</div>
+                        </div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p>Join our research team working on Natural Language Processing. Ideal for students with Python and ML experience.</p>
+                        <div class="opportunity-tags">
+                            <span class="tag">#AI</span>
+                            <span class="tag">#NLP</span>
+                            <span class="tag">#Python</span>
+                        </div>
+                    </div>
+                    <div class="opportunity-footer">
+                        <span class="stipend">Stipend: ₹15,000/month</span>
+                        <button class="btn solid apply-btn">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Job Opportunity -->
+                <div class="feature-card opportunity-card" data-type="Job" data-field="Business">
+                    <div class="opportunity-header">
+                        <h3>Business Analyst</h3>
+                        <span class="opportunity-type">Full-time</span>
+                    </div>
+                    <div class="opportunity-company">
+                        <span class="company-logo">💼</span>
+                        <div class="company-details">
+                            <div class="company-name">Global Consulting</div>
+                            <div class="company-location">Mumbai, India</div>
+                        </div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p>Seeking a Business Analyst with strong analytical skills to join our consulting team. Fresh graduates welcome to apply.</p>
+                        <div class="opportunity-tags">
+                            <span class="tag">#Analytics</span>
+                            <span class="tag">#Consulting</span>
+                            <span class="tag">#Business</span>
+                        </div>
+                    </div>
+                    <div class="opportunity-footer">
+                        <span class="stipend">Salary: ₹8-12 LPA</span>
+                        <button class="btn solid apply-btn">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CampusConnect</h4>
+                <p>Connecting students, building futures.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="mentorship.html">Mentorship</a>
+                <a href="events.html">Events</a>
+                <a href="skill-swap-fixed.html">Skill Swap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="index.html#about-us">About Us</a>
+                <a href="#">Help Center</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2025 CampusConnect. Built by students, for students.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+	<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+    <script src="shared.js"></script>
+    <script src="events.js" defer></script>
+</body>
+</html>

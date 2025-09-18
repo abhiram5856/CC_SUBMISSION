@@ -1,0 +1,205 @@
+<!-- roadmap.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Learning Roadmaps | CampusConnect</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-left">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">CC</div>
+                <div class="brand-text">CampusConnect</div>
+            </a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="mentorship.html" class="nav-link">Mentorship Hub</a>
+            <a href="events.html" class="nav-link">Events & Opportunities</a>
+            <a href="skill-swap-fixed.html" class="nav-link">Skill Swap & Team Finder</a>
+            <a href="roadmap.html" class="nav-link active">Learning Roadmaps</a>
+            <a href="index.html#about-us" class="nav-link">About Us</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="profile-dropdown">
+                <div class="nav-avatar" id="nav-avatar" style="display: none;">
+                    <span id="avatar-initials">U</span>
+                </div>
+                <div class="profile-menu" id="profile-menu">
+                    <button class="profile-menu-item" onclick="viewProfile()">
+                        <span>👤</span> View Profile
+                    </button>
+                    <button class="profile-menu-item" onclick="editProfile()">
+                        <span>✏️</span> Edit Profile
+                    </button>
+                    <button class="profile-menu-item logout" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </button>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html">Home</a>
+            <a href="mentorship.html">Mentorship Hub</a>
+            <a href="events.html">Events & Opportunities</a>
+            <a href="skill-swap-fixed.html">Skill Swap & Team Finder</a>
+            <a href="roadmap.html">Learning Roadmaps</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html#about-us">About Us</a>
+            <!-- Auth buttons for non-authenticated users -->
+            <div class="mobile-auth" id="mobile-auth">
+                <a class="btn ghost" href="auth.html#signin">Sign In</a>
+                <a class="btn solid" href="auth.html#signup">Sign Up</a>
+            </div>
+            <!-- Logout option for authenticated users -->
+            <div class="mobile-logout" id="mobile-logout" style="display: none;">
+                <button class="btn ghost logout-btn-mobile" id="logout-btn-mobile">
+                    <span class="logout-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>Learning Roadmaps</h1>
+            <p>Structured learning paths designed by industry experts to help you master in-demand skills and advance your career.</p>
+            <div class="page-hero-features">
+                <div class="page-hero-feature" onclick="scrollToSection('ml-roadmap')">
+                    <div class="icon">🧭</div>
+                    <h3>AI-Powered Paths</h3>
+                    <p>Personalized learning recommendations based on your goals and current skills</p>
+                </div>
+                <div class="page-hero-feature" onclick="scrollToSection('ml-roadmap')">
+                    <div class="icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your advancement with detailed analytics and milestone achievements</p>
+                </div>
+                <div class="page-hero-feature" onclick="scrollToSection('other-paths')">
+                    <div class="icon">🎯</div>
+                    <h3>Industry Focused</h3>
+                    <p>Roadmaps aligned with real-world job requirements and market demands</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main style="max-width: 1200px; margin: 0 auto; padding: 40px 24px;">
+        <!-- Machine Learning Roadmap -->
+        <section id="ml-roadmap">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--heading); font-size: 2rem;">Machine Learning Roadmap</h2>
+            <div class="roadmap-phases">
+                <div class="roadmap-phase">
+                    <h3>Phase 1: Foundations (2-3 months)</h3>
+                    <ul>
+                        <li>Python Programming Basics</li>
+                        <li>Mathematics for ML (Linear Algebra, Statistics)</li>
+                        <li>Data Manipulation with Pandas & NumPy</li>
+                        <li>Data Visualization with Matplotlib & Seaborn</li>
+                        <li>Introduction to Jupyter Notebooks</li>
+                    </ul>
+                </div>
+                <div class="roadmap-phase">
+                    <h3>Phase 2: Core ML (3-4 months)</h3>
+                    <ul>
+                        <li>Supervised Learning Algorithms</li>
+                        <li>Unsupervised Learning & Clustering</li>
+                        <li>Model Evaluation & Validation</li>
+                        <li>Feature Engineering & Selection</li>
+                        <li>Scikit-learn Mastery</li>
+                    </ul>
+                </div>
+                <div class="roadmap-phase">
+                    <h3>Phase 3: Advanced Topics (4-6 months)</h3>
+                    <ul>
+                        <li>Deep Learning with TensorFlow/PyTorch</li>
+                        <li>Neural Networks & CNNs</li>
+                        <li>Natural Language Processing</li>
+                        <li>Computer Vision</li>
+                        <li>MLOps & Model Deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Learning Paths -->
+        <section id="other-paths" style="margin-top: 80px;">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--heading); font-size: 2rem;">Explore Other Learning Paths</h2>
+            <div class="roadmap-options">
+                <a href="coming-soon.html" class="roadmap-option">
+                    <div class="icon">📊</div>
+                    <h4>Data Science</h4>
+                    <p>Complete data analysis and visualization journey</p>
+                </a>
+                <a href="coming-soon.html" class="roadmap-option">
+                    <div class="icon">🔒</div>
+                    <h4>Cybersecurity</h4>
+                    <p>Ethical hacking and security fundamentals</p>
+                </a>
+                <a href="coming-soon.html" class="roadmap-option">
+                    <div class="icon">🌐</div>
+                    <h4>Web Development</h4>
+                    <p>Full-stack development with modern frameworks</p>
+                </a>
+                <a href="coming-soon.html" class="roadmap-option">
+                    <div class="icon">📱</div>
+                    <h4>App Development</h4>
+                    <p>Mobile and desktop application development</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CampusConnect</h4>
+                <p>Connecting students, building futures.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="index.html#about-us">About Us</a>
+                <a href="#">Help Center</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 CampusConnect. Built by students, for students.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="firebase.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        // Smooth scroll function for hero cards
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>

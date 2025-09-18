@@ -1,0 +1,482 @@
+<!-- profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CampusConnect | Profile</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-left">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">CC</div>
+                <div class="brand-text">CampusConnect</div>
+            </a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="mentorship.html" class="nav-link">Mentorship Hub</a>
+            <a href="events.html" class="nav-link">Events & Opportunities</a>
+            <a href="skill-swap-fixed.html" class="nav-link">Skill Swap & Team Finder</a>
+            <a href="roadmap.html" class="nav-link">Learning Roadmaps</a>
+            <a href="index.html#about-us" class="nav-link">About Us</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="profile-dropdown">
+                <div class="nav-avatar" id="nav-avatar">U</div>
+                <div class="profile-menu" id="profile-menu">
+                    <button class="profile-menu-item" onclick="viewProfile()">
+                        <span>👤</span> View Profile
+                    </button>
+                    <button class="profile-menu-item" onclick="editProfile()">
+                        <span>✏️</span> Edit Profile
+                    </button>
+                    <button class="profile-menu-item logout" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-wrap">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">
+                <span id="avatar-initial">U</span>
+            </div>
+            <div class="profile-info">
+                <h1 id="profile-name">Loading...</h1>
+                <p id="profile-role">Student • Computer Science • 3rd Year</p>
+                <p id="profile-email">user@example.com</p>
+            </div>
+            <div class="profile-actions">
+                <button class="btn solid" onclick="openEditProfileModal()">Edit Profile</button>
+                <button class="btn outline" onclick="openPasswordModal()">Change Password</button>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2>Personal Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <span id="info-name" class="info-value">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span id="info-email" class="info-value">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Role</span>
+                        <span id="info-role" class="info-value">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Year</span>
+                        <span id="info-year" class="info-value">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Stream</span>
+                        <span id="info-stream" class="info-value">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Joined On</span>
+                        <span id="info-joined" class="info-value">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Interests</h2>
+                    <button class="btn ghost" onclick="editInterests()">Edit</button>
+                </div>
+                <div id="interests-container" class="interests-container">
+                    <p class="no-data">No interests added yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-form" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label for="edit-name">Full Name</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-role">Role</label>
+                    <select id="edit-role" required>
+                        <option value="Student">Student</option>
+                        <option value="Mentor">Mentor</option>
+                        <option value="Faculty">Faculty</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-year">Year</label>
+                        <select id="edit-year">
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="5th Year">5th Year</option>
+                            <option value="Alumni">Alumni</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-stream">Stream</label>
+                        <input type="text" id="edit-stream" placeholder="e.g., Computer Science">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn ghost" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn solid">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-btn" onclick="closePasswordModal()">&times;</button>
+            </div>
+            <form id="password-form" onsubmit="updatePassword(event)">
+                <div class="form-group">
+                    <label for="current-password">Current Password</label>
+                    <div class="password-input">
+                        <input type="password" id="current-password" required>
+                        <button type="button" class="toggle-password" data-target="current-password">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="new-password" required>
+                        <button type="button" class="toggle-password" data-target="new-password">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirm-password" required>
+                        <button type="button" class="toggle-password" data-target="confirm-password">👁️</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn ghost" onclick="closePasswordModal()">Cancel</button>
+                    <button type="submit" class="btn solid">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="firebase.js"></script>
+    <script src="shared.js"></script>
+    <script>
+    // Wait for all scripts to load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize the profile data
+        loadProfileData();
+        setupPasswordToggles();
+    });
+
+    // Profile page functionality
+    async function loadProfileData() {
+        try {
+            // Check Firebase auth first
+            if (window.firebaseAuth) {
+                const user = firebaseAuth.currentUser;
+                if (user) {
+                    try {
+                        const doc = await firestore.collection('users').doc(user.uid).get();
+                        if (doc.exists) {
+                            updateProfileUI(doc.data());
+                            return;
+                        }
+                    } catch (e) {
+                        console.error('Error loading user data:', e);
+                    }
+                }
+                
+                // Fallback to localStorage if Firebase fails
+                const currentUser = localStorage.getItem('gm_current');
+                if (currentUser) {
+                    const users = JSON.parse(localStorage.getItem('gm_users') || '[]');
+                    const localUser = users.find(u => u.email === currentUser);
+                    if (localUser) {
+                        updateProfileUI(localUser);
+                        return;
+                    }
+                }
+                
+                // No user data found
+                window.location.href = 'auth.html#signin';
+            } else {
+                // Fallback for when Firebase is not available
+                const currentUser = localStorage.getItem('gm_current');
+                if (currentUser) {
+                    const users = JSON.parse(localStorage.getItem('gm_users') || '[]');
+                    const localUser = users.find(u => u.email === currentUser);
+                    if (localUser) {
+                        updateProfileUI(localUser);
+                        return;
+                    }
+                }
+                window.location.href = 'auth.html#signin';
+            }
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            window.location.href = 'auth.html#signin';
+        }
+    }
+
+    // Update the UI with user data
+    function updateProfileUI(user) {
+        if (!user) return;
+        
+        // Set default values if not provided
+        const userName = user.displayName || user.name || 'User';
+        const userEmail = user.email || 'No email provided';
+        const userRole = user.role || 'Student';
+        const userStream = user.stream || 'Not specified';
+        const userYear = user.year || 'Not specified';
+        
+        // Update header section
+        document.getElementById('profile-name').textContent = userName;
+        document.getElementById('profile-role').textContent = `${userRole} • ${userStream} • ${userYear}`;
+        document.getElementById('profile-email').textContent = userEmail;
+        
+        // Update avatar
+        const avatarInitial = document.getElementById('avatar-initial');
+        const navAvatar = document.getElementById('nav-avatar');
+        avatarInitial.textContent = userName.charAt(0).toUpperCase();
+        if (navAvatar) navAvatar.textContent = userName.charAt(0).toUpperCase();
+        
+        // Update profile picture if available
+        if (user.photoURL) {
+            const avatar = document.querySelector('.profile-avatar');
+            if (avatar) {
+                avatar.style.backgroundImage = `url('${user.photoURL}')`;
+                avatarInitial.style.display = 'none';
+            }
+        }
+        
+        // Update info grid
+        document.getElementById('info-name').textContent = userName;
+        document.getElementById('info-email').textContent = userEmail;
+        document.getElementById('info-role').textContent = userRole;
+        document.getElementById('info-year').textContent = userYear;
+        document.getElementById('info-stream').textContent = userStream;
+        
+        // Format joined date
+        try {
+            const joinedDate = user.createdAt?.toDate ? 
+                user.createdAt.toDate() : 
+                new Date(user.createdAt || new Date());
+            document.getElementById('info-joined').textContent = joinedDate.toLocaleDateString();
+        } catch (e) {
+            document.getElementById('info-joined').textContent = 'Not available';
+        }
+        
+        // Update interests
+        const interestsContainer = document.getElementById('interests-container');
+        if (user.interests?.length > 0) {
+            interestsContainer.innerHTML = user.interests
+                .filter(interest => interest && interest.trim() !== '')
+                .map(interest => `<span class="interest-tag">${interest}</span>`)
+                .join('') || '<p class="no-data">No interests added yet.</p>';
+        } else {
+            interestsContainer.innerHTML = '<p class="no-data">No interests added yet.</p>';
+        }
+    }
+
+    // Modal functions
+    function openEditProfileModal() {
+        const modal = document.getElementById('edit-modal');
+        if (modal) {
+            // Pre-fill the form
+            document.getElementById('edit-name').value = document.getElementById('info-name').textContent;
+            document.getElementById('edit-email').value = document.getElementById('info-email').textContent;
+            document.getElementById('edit-role').value = document.getElementById('info-role').textContent.split('•')[0].trim();
+            document.getElementById('edit-year').value = document.getElementById('info-year').textContent;
+            document.getElementById('edit-stream').value = document.getElementById('info-stream').textContent;
+            
+            modal.style.display = 'flex';
+        }
+    }
+
+    function closeEditModal() {
+        const modal = document.getElementById('edit-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    function openPasswordModal() {
+        const modal = document.getElementById('password-modal');
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closePasswordModal() {
+        const modal = document.getElementById('password-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    // Form submissions
+    async function saveProfile(event) {
+        event.preventDefault();
+        
+        const userData = {
+            name: document.getElementById('edit-name').value,
+            email: document.getElementById('edit-email').value,
+            role: document.getElementById('edit-role').value,
+            year: document.getElementById('edit-year').value,
+            stream: document.getElementById('edit-stream').value,
+            updatedAt: new Date().toISOString()
+        };
+        
+        try {
+            if (window.firebaseAuth?.currentUser) {
+                // Update in Firestore
+                await firestore.collection('users').doc(firebaseAuth.currentUser.uid).update(userData);
+                showAlert('Profile updated successfully!', 'success');
+            } else {
+                // Update in localStorage
+                const currentUser = localStorage.getItem('gm_current');
+                if (currentUser) {
+                    const users = JSON.parse(localStorage.getItem('gm_users') || '[]');
+                    const userIndex = users.findIndex(u => u.email === currentUser);
+                    if (userIndex !== -1) {
+                        users[userIndex] = { ...users[userIndex], ...userData };
+                        localStorage.setItem('gm_users', JSON.stringify(users));
+                        showAlert('Profile updated successfully!', 'success');
+                    }
+                }
+            }
+            
+            // Update UI
+            updateProfileUI(userData);
+            closeEditModal();
+        } catch (error) {
+            console.error('Error updating profile:', error);
+            showAlert('Failed to update profile. Please try again.', 'error');
+        }
+    }
+
+    async function updatePassword(event) {
+        event.preventDefault();
+        
+        const currentPassword = document.getElementById('current-password').value;
+        const newPassword = document.getElementById('new-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        
+        if (newPassword !== confirmPassword) {
+            showAlert('New passwords do not match!', 'error');
+            return;
+        }
+        
+        try {
+            if (window.firebaseAuth?.currentUser) {
+                // Re-authenticate user
+                const credential = firebase.auth.EmailAuthProvider.credential(
+                    firebaseAuth.currentUser.email,
+                    currentPassword
+                );
+                
+                await firebaseAuth.currentUser.reauthenticateWithCredential(credential);
+                await firebaseAuth.currentUser.updatePassword(newPassword);
+                
+                showAlert('Password updated successfully!', 'success');
+                closePasswordModal();
+                document.getElementById('password-form').reset();
+            } else {
+                // Handle local password update
+                const currentUser = localStorage.getItem('gm_current');
+                if (currentUser) {
+                    const users = JSON.parse(localStorage.getItem('gm_users') || '[]');
+                    const userIndex = users.findIndex(u => u.email === currentUser);
+                    
+                    if (userIndex !== -1 && users[userIndex].password === currentPassword) {
+                        users[userIndex].password = newPassword;
+                        localStorage.setItem('gm_users', JSON.stringify(users));
+                        
+                        showAlert('Password updated successfully!', 'success');
+                        closePasswordModal();
+                        document.getElementById('password-form').reset();
+                    } else {
+                        showAlert('Current password is incorrect!', 'error');
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error updating password:', error);
+            showAlert('Failed to update password. ' + (error.message || 'Please try again.'), 'error');
+        }
+    }
+
+    // Helper functions
+    function showAlert(message, type = 'success') {
+        const alert = document.createElement('div');
+        alert.className = `alert ${type}`;
+        alert.innerHTML = `
+            <span class="alert-message">${message}</span>
+            <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+        `;
+        
+        document.body.appendChild(alert);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (alert.parentNode) {
+                alert.classList.add('fade-out');
+                setTimeout(() => alert.remove(), 300);
+            }
+        }, 5000);
+    }
+
+    function setupPasswordToggles() {
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.textContent = '👁️';
+                } else {
+                    input.type = 'password';
+                    this.textContent = '👁️';
+                }
+            });
+        });
+    }
+
+    // Close modals when clicking outside
+    window.addEventListener('click', function(event) {
+        const editModal = document.getElementById('edit-modal');
+        const passwordModal = document.getElementById('password-modal');
+        
+        if (event.target === editModal) closeEditModal();
+        if (event.target === passwordModal) closePasswordModal();
+    });
+    </script>
+</body>
+</html>

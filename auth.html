@@ -1,0 +1,446 @@
+<!-- auth-fixed.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CampusConnect | Sign In / Sign Up</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <style>
+        /* Add any additional styles here */
+        .password-input-container {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .captcha-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .captcha-display {
+            font-family: monospace;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple header for auth page -->
+    <div class="auth-header">
+        <a href="index.html" class="brand">
+            <div class="brand-logo">CC</div>
+            <div class="brand-text">CampusConnect</div>
+        </a>
+    </div>
+
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-side">
+                <h2>Welcome to CampusConnect</h2>
+                <p class="small">Build your network. Learn faster. Join teams. Speak freely.</p>
+                <ul class="small">
+                    <li>Junior–Senior–Alumni onboarding</li>
+                    <li>Recommendations by skills & interests</li>
+                    <li>AI-powered learning roadmaps</li>
+                </ul>
+            </div>
+            <div class="auth-form">
+                <div class="tabs">
+                    <button class="tab" id="tab-signup">Sign Up</button>
+                    <button class="tab" id="tab-signin">Sign In</button>
+                </div>
+
+                <form id="signup-form">
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <label>Full Name</label>
+                            <input type="text" id="su-name" placeholder="Your name" required/>
+                        </div>
+                        <div class="form-row">
+                            <label>Email</label>
+                            <input type="email" id="su-email" placeholder="you@college.edu" required/>
+                        </div>
+                        <div class="form-row">
+                            <label>Password</label>
+                            <div class="password-input-container">
+                                <input type="password" id="su-pass" placeholder="Min 6 characters" required minlength="6"/>
+                                <button type="button" class="password-toggle" id="su-pass-toggle">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label>Role</label>
+                            <select id="su-role" required>
+                                <option value="">Select</option>
+                                <option>Junior</option>
+                                <option>Senior</option>
+                                <option>Alumni</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Year of Study</label>
+                            <select id="su-year" required>
+                                <option value="">Select</option>
+                                <option>I</option>
+                                <option>II</option>
+                                <option>III</option>
+                                <option>IV</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Stream</label>
+                            <select id="su-stream" required>
+                                <option value="">Select</option>
+                                <option>CSE</option>
+                                <option>IT</option>
+                                <option>AIML</option>
+                                <option>DS</option>
+                                <option>Cybersecurity</option>
+                                <option>EEE</option>
+                                <option>ECE</option>
+                                <option>Mechanical</option>
+                                <option>Civil</option>
+                            </select>
+                        </div>
+                        <div class="form-row" style="grid-column:1/-1">
+                            <label>Interests (comma separated)</label>
+                            <input type="text" id="su-interests" placeholder="e.g. Python, WebDev Frontend, Databases, Music, Dance, Sports, Literature"/>
+                            <div class="tag-hint">Tip: include programming languages, AI/ML, frontend/backend, DB, or non-tech interests.</div>
+                        </div>
+                        <div class="form-row" style="grid-column:1/-1">
+                            <label>CAPTCHA Verification</label>
+                            <div class="captcha-container">
+                                <div class="captcha-display" id="captcha-display"></div>
+                                <input type="text" id="su-captcha" placeholder="Enter the code above" required/>
+                                <button type="button" class="btn ghost" id="refresh-captcha">🔄 Refresh</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="help">By signing up, you agree to our community guidelines.</div>
+                        <button class="btn solid" type="submit">Create Account</button>
+                    </div>
+                    <hr class="sep"/>
+                </form>
+
+                <form id="signin-form" style="display:none">
+                    <div class="form-grid">
+                        <div class="form-row" style="grid-column:1/-1">
+                            <label>Email</label>
+                            <input type="email" id="si-email" placeholder="you@college.edu" required/>
+                        </div>
+                        <div class="form-row" style="grid-column:1/-1">
+                            <label>Password</label>
+                            <div class="password-input-container">
+                                <input type="password" id="si-pass" placeholder="Your password" required/>
+                                <button type="button" class="password-toggle" id="si-pass-toggle">👁️</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <a class="small" href="#" id="forgot-password">Forgot password?</a>
+                        <button class="btn solid" type="submit">Sign In</button>
+                    </div>
+                    
+                    <!-- Google Sign-in Divider -->
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    
+                    <!-- Google Sign-in Button -->
+                    <button type="button" class="google-signin-btn" id="google-signin-btn">
+                        <div class="google-icon"></div>
+                        <span>Continue with Google</span>
+                    </button>
+                </form>
+
+                <p class="small">After sign in, you'll be redirected to the home page to explore all features.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase.js"></script>
+    
+    <script>
+    // Wait for the DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Firebase
+        let firebaseAuth, firestore;
+        
+        // Wait for Firebase to be ready
+        function waitForFirebase() {
+            if (typeof firebase !== 'undefined' && firebase.apps.length) {
+                console.log('Firebase is ready');
+                firebaseAuth = firebase.auth();
+                firestore = firebase.firestore();
+                initializeAuthHandlers();
+            } else {
+                console.log('Waiting for Firebase...');
+                setTimeout(waitForFirebase, 100);
+            }
+        }
+
+        // Initialize authentication event handlers
+        function initializeAuthHandlers() {
+            console.log('Initializing auth handlers...');
+            
+            // CAPTCHA functionality
+            let currentCaptcha = '';
+            
+            function generateCaptcha() {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let captcha = '';
+                for (let i = 0; i < 6; i++) {
+                    captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                currentCaptcha = captcha;
+                
+                const display = document.getElementById('captcha-display');
+                if (display) {
+                    display.textContent = captcha;
+                }
+            }
+            
+            // Password toggle functionality
+            function setupPasswordToggle(toggleId, inputId) {
+                const toggle = document.getElementById(toggleId);
+                const input = document.getElementById(inputId);
+                
+                if (toggle && input) {
+                    toggle.addEventListener('click', () => {
+                        if (input.type === 'password') {
+                            input.type = 'text';
+                            toggle.textContent = '🙈';
+                        } else {
+                            input.type = 'password';
+                            toggle.textContent = '👁️';
+                        }
+                    });
+                }
+            }
+            
+            // Role → Year dependency
+            function setupRoleYearDependency() {
+                const roleSel = document.getElementById('su-role');
+                const yearSel = document.getElementById('su-year');
+                
+                function setYears(role) {
+                    if (!roleSel || !yearSel) return;
+                    
+                    yearSel.innerHTML = '';
+                    
+                    if (role === 'Junior') {
+                        yearSel.appendChild(new Option('I', 'I', true, true));
+                        yearSel.disabled = true;
+                    } else if (role === 'Senior') {
+                        ['II', 'III', 'IV'].forEach((y, i) => 
+                            yearSel.appendChild(new Option(y, y, i === 0, i === 0))
+                        );
+                        yearSel.disabled = false;
+                    } else if (role === 'Alumni') {
+                        yearSel.appendChild(new Option('Graduate', 'Graduate', true, true));
+                        yearSel.disabled = false;
+                    } else {
+                        ['I', 'II', 'III', 'IV'].forEach(y => 
+                            yearSel.appendChild(new Option(y, y))
+                        );
+                        yearSel.disabled = false;
+                    }
+                }
+                
+                if (roleSel) {
+                    roleSel.addEventListener('change', () => setYears(roleSel.value));
+                    setYears(roleSel.value);
+                }
+            }
+            
+            // Tab switching
+            function setupTabs() {
+                const tabSignup = document.getElementById('tab-signup');
+                const tabSignin = document.getElementById('tab-signin');
+                const formSignup = document.getElementById('signup-form');
+                const formSignin = document.getElementById('signin-form');
+                
+                function setTab(mode) {
+                    const isUp = mode === 'signup';
+                    formSignup.style.display = isUp ? 'block' : 'none';
+                    formSignin.style.display = isUp ? 'none' : 'block';
+                    tabSignup.classList.toggle('active', isUp);
+                    tabSignin.classList.toggle('active', !isUp);
+                    location.hash = isUp ? '#signup' : '#signin';
+                }
+                
+                tabSignup.onclick = () => setTab('signup');
+                tabSignin.onclick = () => setTab('signin');
+                
+                // Set initial tab based on URL hash
+                setTab(location.hash === '#signin' ? 'signin' : 'signup');
+                
+                return { formSignup, formSignin };
+            }
+            
+            // Initialize UI components
+            generateCaptcha();
+            setupPasswordToggle('su-pass-toggle', 'su-pass');
+            setupPasswordToggle('si-pass-toggle', 'si-pass');
+            setupRoleYearDependency();
+            const { formSignup, formSignin } = setupTabs();
+            
+            // Signup handler
+            formSignup.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // CAPTCHA validation
+                const captchaInput = document.getElementById('su-captcha').value.trim().toUpperCase();
+                if (captchaInput !== currentCaptcha) {
+                    alert('CAPTCHA verification failed. Please try again.');
+                    generateCaptcha();
+                    document.getElementById('su-captcha').value = '';
+                    return;
+                }
+                
+                const name = document.getElementById('su-name').value.trim();
+                const email = document.getElementById('su-email').value.trim().toLowerCase();
+                const password = document.getElementById('su-pass').value;
+                const role = document.getElementById('su-role').value;
+                const year = document.getElementById('su-year').value;
+                const stream = document.getElementById('su-stream').value;
+                const interests = document.getElementById('su-interests').value
+                    .split(',')
+                    .map(s => s.trim())
+                    .filter(Boolean);
+                
+                try {
+                    const userCredential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+                    await userCredential.user.updateProfile({ displayName: name });
+                    
+                    await firestore.collection('users').doc(userCredential.user.uid).set({
+                        uid: userCredential.user.uid,
+                        name,
+                        email,
+                        role,
+                        year,
+                        stream,
+                        interests,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    
+                    try {
+                        await userCredential.user.sendEmailVerification();
+                        alert('Account created! Please check your email to verify your account.');
+                    } catch (emailError) {
+                        console.warn('Could not send verification email:', emailError);
+                    }
+                    
+                    localStorage.setItem('cc_user_email', email);
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Signup error:', error);
+                    alert(error.message || 'Signup failed. Please try again.');
+                }
+            });
+            
+            // Signin handler
+            formSignin.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('si-email').value.trim().toLowerCase();
+                const password = document.getElementById('si-pass').value;
+                
+                try {
+                    await firebaseAuth.signInWithEmailAndPassword(email, password);
+                    localStorage.setItem('cc_user_email', email);
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Signin error:', error);
+                    alert(error.message || 'Invalid email or password. Please try again.');
+                }
+            });
+            
+            // Forgot password handler
+            document.getElementById('forgot-password').addEventListener('click', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('si-email').value.trim().toLowerCase();
+                
+                if (!email) {
+                    alert('Please enter your email address first.');
+                    return;
+                }
+                
+                try {
+                    await firebaseAuth.sendPasswordResetEmail(email);
+                    alert('Password reset email sent. Please check your inbox.');
+                } catch (error) {
+                    console.error('Password reset error:', error);
+                    alert(error.message || 'Could not send password reset email. Please try again.');
+                }
+            });
+            
+            // Refresh CAPTCHA button
+            document.getElementById('refresh-captcha').addEventListener('click', generateCaptcha);
+            
+            // Google Sign-in handler
+            document.getElementById('google-signin-btn').addEventListener('click', async () => {
+                try {
+                    const result = await firebaseAuth.signInWithPopup(googleProvider);
+                    const user = result.user;
+                    
+                    // Check if user already exists in Firestore
+                    const userDoc = await firestore.collection('users').doc(user.uid).get();
+                    
+                    if (!userDoc.exists) {
+                        // Create new user profile for Google sign-in
+                        const name = user.displayName || user.email.split('@')[0];
+                        const email = user.email;
+                        
+                        await firestore.collection('users').doc(user.uid).set({
+                            uid: user.uid,
+                            name: name,
+                            email: email,
+                            role: '', // User can fill this later
+                            year: '', // User can fill this later
+                            stream: '', // User can fill this later
+                            interests: [], // User can fill this later
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            provider: 'google'
+                        });
+                        
+                        alert('Welcome! Please complete your profile in the settings after signing in.');
+                    }
+                    
+                    localStorage.setItem('cc_user_email', user.email);
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Google sign-in error:', error);
+                    if (error.code === 'auth/popup-closed-by-user') {
+                        // User closed the popup, don't show error
+                        return;
+                    }
+                    alert(error.message || 'Google sign-in failed. Please try again.');
+                }
+            });
+            
+            console.log('Auth handlers initialized');
+        }
+        
+        // Start the Firebase initialization process
+        waitForFirebase();
+    });
+    </script>
+</body>
+</html>
